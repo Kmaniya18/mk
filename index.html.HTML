@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love - Teddy Day 🧸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 35px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: shimmer 6s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, 30px) rotate(180deg); }
+        }
+
+        .teddy-container {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .teddy-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.3));
+        }
+
+        .teddy-image:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            animation: heartFloat 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 30%; animation-delay: 1s; }
+        .heart:nth-child(3) { left: 50%; animation-delay: 2s; }
+        .heart:nth-child(4) { left: 70%; animation-delay: 1.5s; }
+        .heart:nth-child(5) { left: 90%; animation-delay: 0.5s; }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-600px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .explosion-heart {
+            position: fixed;
+            font-size: 50px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: explode 1.5s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .content {
+            text-align: center;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .message {
+            font-size: 19px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            font-weight: 300;
+        }
+
+        .special-message {
+            font-size: 21px;
+            font-style: italic;
+            margin: 28px 0;
+            padding: 22px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border-left: 4px solid rgba(255, 255, 255, 0.5);
+            font-weight: 400;
+            line-height: 1.8;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.6), transparent);
+            margin: 32px 0;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-size: 24px;
+            font-weight: 600;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 17px;
+            margin-top: 10px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .pulse-heart {
+            display: inline-block;
+            animation: pulse 1.5s ease-in-out infinite;
+            font-size: 28px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @media (max-width: 480px) {
+            .title { font-size: 28px; }
+            .message { font-size: 17px; }
+            .special-message { font-size: 19px; padding: 18px; }
+            .card { padding: 40px 25px; }
+            .teddy-image { max-width: 250px; }
+        }
+
+        .location {
+            font-size: 15px;
+            opacity: 0.85;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .special-note {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts">
+        <div class="heart">💕</div>
+        <div class="heart">💖</div>
+        <div class="heart">💗</div>
+        <div class="heart">💝</div>
+        <div class="heart">💕</div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="teddy-container">
+                <svg class="teddy-image" id="teddyImage" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="teddyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <animate attributeName="x1" values="0%;100%;0%" dur="8s" repeatCount="indefinite" />
+                            <animate attributeName="y1" values="0%;100%;0%" dur="8s" repeatCount="indefinite" />
+                            <stop offset="0%" style="stop-color:#ff6b9d;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#ffa8c5;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff85b3;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Left Ear -->
+                    <ellipse cx="250" cy="180" rx="90" ry="100" fill="url(#teddyGradient)" stroke="#2c2c2c" stroke-width="12"/>
+                    <ellipse cx="250" cy="190" rx="50" ry="55" fill="#ffd1e0" stroke="#2c2c2c" stroke-width="8"/>
+                    
+                    <!-- Right Ear -->
+                    <ellipse cx="550" cy="180" rx="90" ry="100" fill="url(#teddyGradient)" stroke="#2c2c2c" stroke-width="12"/>
+                    <ellipse cx="550" cy="190" rx="50" ry="55" fill="#ffd1e0" stroke="#2c2c2c" stroke-width="8"/>
+                    
+                    <!-- Head -->
+                    <circle cx="400" cy="300" r="180" fill="url(#teddyGradient)" stroke="#2c2c2c" stroke-width="12"/>
+                    
+                    <!-- Face Details -->
+                    <ellipse cx="340" cy="280" rx="25" ry="35" fill="#2c2c2c"/>
+                    <circle cx="340" cy="270" r="8" fill="#ffffff"/>
+                    
+                    <ellipse cx="460" cy="280" rx="25" ry="35" fill="#2c2c2c"/>
+                    <circle cx="460" cy="270" r="8" fill="#ffffff"/>
+                    
+                    <!-- Nose -->
+                    <ellipse cx="400" cy="340" rx="35" ry="30" fill="#2c2c2c"/>
+                    
+                    <!-- Smile -->
+                    <path d="M 350 370 Q 400 395 450 370" stroke="#2c2c2c" stroke-width="10" fill="none" stroke-linecap="round"/>
+                    
+                    <!-- Body -->
+                    <ellipse cx="400" cy="550" rx="160" ry="180" fill="url(#teddyGradient)" stroke="#2c2c2c" stroke-width="12"/>
+                    
+                    <!-- Heart on Body -->
+                    <path d="M 400 500 
+                             C 400 480, 380 460, 360 460
+                             C 340 460, 320 480, 320 500
+                             C 320 540, 400 590, 400 590
+                             C 400 590, 480 540, 480 500
+                             C 480 480, 460 460, 440 460
+                             C 420 460, 400 480, 400 500 Z" 
+                          fill="none" stroke="#ff1744" stroke-width="10"/>
+                    
+                    <!-- Left Arm -->
+                    <ellipse cx="240" cy="520" rx="70" ry="120" fill="url(#teddyGradient)" stroke="#2c2c2c" stroke-width="12"/>
+                    <ellipse cx="240" cy="560" rx="45" ry="50" fill="#ffd1e0" stroke="#2c2c2c" stroke-width="8"/>
+                    
+                    <!-- Right Arm -->
+                    <ellipse cx="560" cy="520" rx="70" ry="120" fill="url(#teddyGradient)" stroke="#2c2c2c" stroke-width="12"/>
+                    <ellipse cx="560" cy="560" rx="45" ry="50" fill="#ffd1e0" stroke="#2c2c2c" stroke-width="8"/>
+                    
+                    <!-- Left Leg -->
+                    <ellipse cx="320" cy="700" rx="75" ry="80" fill="url(#teddyGradient)" stroke="#2c2c2c" stroke-width="12"/>
+                    <ellipse cx="320" cy="720" rx="50" ry="45" fill="#ffd1e0" stroke="#2c2c2c" stroke-width="8"/>
+                    
+                    <!-- Right Leg -->
+                    <ellipse cx="480" cy="700" rx="75" ry="80" fill="url(#teddyGradient)" stroke="#2c2c2c" stroke-width="12"/>
+                    <ellipse cx="480" cy="720" rx="50" ry="45" fill="#ffd1e0" stroke="#2c2c2c" stroke-width="8"/>
+                </svg>
+            </div>
+
+            <div class="content">
+                <h1 class="title">Happy Teddy Day, My Beautiful Wife</h1>
+                
+                <p class="message">
+                    This teddy bear carries my heart across the distance — from India to Germany, from my soul to yours.
+                </p>
+
+                <div class="special-note">
+                    This teddy represents everything I wish I could give you right now — warmth, comfort, love, and the tightest hug imaginable. 💝
+                </div>
+
+                <div class="divider"></div>
+
+                <p class="message">
+                    Every stitch, every soft part of this teddy is woven with my love for you. When you see it, remember that I'm holding you close, always.
+                </p>
+
+                <div class="special-message">
+                    "Distance means so little when someone means so much. You are my everything, and this teddy is my promise to you."
+                </div>
+
+                <p class="message">
+                    Germany and India may be thousands of miles apart, but my heart lives with you. This teddy is my virtual embrace, wrapping you in all the love I have.
+                </p>
+
+                <div class="divider"></div>
+
+                <p class="message">
+                    You are my wife, my best friend, my soulmate. Every beat of my heart whispers your name. Every thought leads back to you.
+                </p>
+
+                <div class="special-note">
+                    When nights feel lonely, hold this teddy close and feel my arms around you. When you need comfort, remember I'm always here, loving you endlessly. 🧸💕
+                </div>
+
+                <p class="message">
+                    Until we're together again, know that you are cherished beyond words, loved beyond measure, and missed more than you can imagine.
+                </p>
+
+                <div class="divider"></div>
+
+                <p class="message">
+                    This is more than a teddy — it's my heart, my warmth, my promise that no distance will ever diminish what we share.
+                </p>
+
+                <div class="signature">
+                    Forever Yours <span class="pulse-heart">❤️</span><br>
+                    <span class="subtitle">Your Husband who loves you infinitely</span>
+                    <div class="location">From India 🇮🇳 with all my heart to Germany 🇩🇪</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const floatingHearts = document.querySelector('.floating-hearts');
+        
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['💕', '💖', '💗', '💝', '🧸'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+            heart.style.fontSize = (25 + Math.random() * 20) + 'px';
+            floatingHearts.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 5000);
+        }, 600);
+
+        const teddyImage = document.getElementById('teddyImage');
+        
+        teddyImage.addEventListener('click', (e) => {
+            const rect = teddyImage.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            teddyImage.style.transform = 'scale(1.15) rotate(5deg)';
+            setTimeout(() => {
+                teddyImage.style.transform = '';
+            }, 300);
+            
+            const heartCount = 30;
+            
+            for(let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'explosion-heart';
+                    heart.innerHTML = ['💕', '💖', '💗', '💝', '❤️', '💓', '💞'][Math.floor(Math.random() * 7)];
+                    
+                    const angle = (360 / heartCount) * i;
+                    const distance = 150 + Math.random() * 120;
+                    const tx = Math.cos(angle * Math.PI / 180) * distance;
+                    const ty = Math.sin(angle * Math.PI / 180) * distance;
+                    
+                    heart.style.left = centerX + 'px';
+                    heart.style.top = centerY + 'px';
+                    heart.style.setProperty('--tx', tx + 'px');
+                    heart.style.setProperty('--ty', ty + 'px');
+                    
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 1500);
+                }, i * 25);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.card');
+            setTimeout(() => {
+                card.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 500);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
